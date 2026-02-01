@@ -1,5 +1,4 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import axios from "axios";
 import { userApi } from "@/lib/API";
 
 export const useDeletUser = () => {
@@ -10,7 +9,8 @@ export const useDeletUser = () => {
       alert("user deleted successfully");
       queryClient.invalidateQueries({ queryKey: ["users"] });
     },
-    onError: () => {
+    onError: (err) => {
+      console.log(err?.message);
       alert("user can't be deleted");
     },
   });

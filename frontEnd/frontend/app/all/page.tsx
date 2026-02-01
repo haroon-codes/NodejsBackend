@@ -2,7 +2,13 @@
 import { useDeletUser } from "@/hooks/useDeleteUser";
 import { useAllUsers } from "@/hooks/useAllUser";
 import { userDataType } from "@/lib/API";
+import { useContext } from "react";
+import { ThemeContext } from "@/context/themeContext";
+import { useTheme } from "@/hooks/useTheme";
+import { useThemeDispatch } from "@/hooks/useThemeDispatch";
 export default function All() {
+  const theme = useTheme();
+  const setTheme = useThemeDispatch();
   const { data, isLoading, isError, isFetching, error } = useAllUsers();
 
   const { mutate: deletUser, isPending } = useDeletUser();
@@ -21,7 +27,14 @@ export default function All() {
   }
 
   return (
-    <div>
+    <div
+      className={
+        theme === "dark" ? "bg-black text-white" : "bg-white text-black"
+      }
+    >
+      <button onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
+        toggle Theme
+      </button>
       <div className="bg-blue-300">this is the Home page which takes users</div>
       <table className="min-w-full table-auto border-collapse border border-gray-300">
         <thead>

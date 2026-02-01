@@ -2,37 +2,25 @@
 import { useQuery, useMutation } from "@tanstack/react-query";
 import axios from "axios";
 import { useState } from "react";
-
-const createUser = async (userData: any) => {
-  const response = await axios.post(
-    "http://localhost:3001/api/users",
-    userData
-  );
-  return response.data;
-};
+import { userApi } from "@/lib/API";
+import { userDataType } from "@/lib/API";
+import { useAddUsers } from "@/hooks/useAddusers";
 
 export default function Add() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [age, setAge] = useState("");
 
-  const Mutation = useMutation({
-    mutationFn: createUser,
-    onSuccess: () => {
-      alert("user Created successfully");
-      setName("");
-      setEmail("");
-      setAge("");
-    },
-    onError: (error) => {
-      alert("Failed to create user");
-      console.log(error);
-    },
-  });
+  const Mutation = useAddUsers();
 
   const handleSubmit = (e: any) => {
     e.preventDefault();
-    Mutation.mutate({ name, email, age });
+    Mutation.mutate({ name, email, password, age });
+    setName("");
+    setEmail("");
+    setPassword("");
+    setAge("");
   };
   return (
     <form onSubmit={handleSubmit} className="flex flex-col bg-amber-300">
@@ -49,6 +37,13 @@ export default function Add() {
         required
         value={email}
         onChange={(e) => setEmail(e.target.value)}
+      />
+      <input
+        type="text"
+        placeholder="password"
+        required
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
       />
       <input
         type="number"
